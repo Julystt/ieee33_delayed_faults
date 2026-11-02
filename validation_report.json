@@ -1,0 +1,31 @@
+{
+  "validation_date": "2026-11-01",
+  "execution_platform": "Linux-6.18.57-x86_64-with-glibc2.39",
+  "python": "3.12.14",
+  "test_command": "python -m pytest -q",
+  "test_exit_code": 0,
+  "test_output": "24 passed in 11.17s",
+  "test_scope": {
+    "core_tests": 16,
+    "export_tests": 8
+  },
+  "default_run": {
+    "n_physical_events": 16,
+    "n_input_samples": 32,
+    "n_true_mismatch_inputs": 12,
+    "audit_maxima": {
+      "max_shared_bus_voltage_error_pu": 0,
+      "max_segment_kvl_error_kv": 3.3855976384950696e-15,
+      "max_non_source_non_fault_kcl_error_ka": 3.792082213770698e-14,
+      "fault_current_sum_error_ka": 2.1760371282653068e-14,
+      "fault_impedance_error_kv": 2.0618563327549567e-14
+    }
+  },
+  "dependencies_check": "python -m pip check: No broken requirements found.",
+  "not_executed": [
+    "Windows native execution",
+    "AutoDL execution",
+    "Optional torch/torch_geometric example or GNN training"
+  ],
+  "note": "This record describes the original source bundle's earlier Linux validation; GitHub upload used a condensed export-test module, so the repository revision has not been re-executed. Numerical checks are not independent validation against real fault records."
+}
