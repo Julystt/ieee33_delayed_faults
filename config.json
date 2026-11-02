@@ -1,0 +1,16 @@
+{
+  "source_s_sc_mva": 500.0,
+  "source_rx": 0.1,
+  "observed_buses": [0, 5, 7, 11, 17, 21, 28, 32],
+  "current_sensor_policy": "all_terminals_at_observed_buses",
+  "fault_locations": [0.5],
+  "fault_r_ohm": [0.0, 1.0],
+  "load_scales": [1.0],
+  "topologies": [
+    {"topology_id": "base", "fault_line_ids": [5, 10]},
+    {"topology_id": "tie32_open6", "close_line": 32, "open_line": 6,
+     "fault_line_ids": [5, 10, 32]},
+    {"topology_id": "tie35_open27", "close_line": 35, "open_line": 27,
+     "fault_line_ids": [5, 10, 35]}
+  ]
+}
