@@ -39,6 +39,16 @@ print(g["candidate_edge_index"].shape) # (2, 37)
 
 `physics.py` 提供基于量测及输入开关状态的线路端电气残差接口；包含故障线路的状态下，健康线路方程不再直接适用，不能把残差直接视为拓扑分类或定位性能。可选 `examples/pyg_example.py` 需要自行安装与 CPU/CUDA 兼容的 torch/torch_geometric。
 
+### IEEE 论文绘图规范
+
+统一绘图工具位于项目根目录的 \`ieee_plot_standard.py\`，采用单栏/双栏尺寸、Times New Roman/STIX 字体、色盲友好配色，并导出矢量 PDF 与 300 dpi PNG。IEEE 风格拓扑对照示例读取数据生成器输出的真实线路和开关状态：
+
+\`\`\`powershell
+python examples/plot_ieee_topology.py --data outputs/demo
+\`\`\`
+
+默认输出到 \`outputs/figures/Fig_topology_comparison.pdf\` 和 \`.png\`。该示例只绘制物理拓扑与滞后输入拓扑，不生成或替代尚未计算的模型定位性能指标。新增实验图统一调用 \`apply_ieee_style()\` 和 \`save_ieee_figure()\`，并使用 \`IEEE_SINGLE_COL_IN\` / \`IEEE_DOUBLE_COL_IN\` 控制版面宽度。
+
 ## 运行记录及可重复性
 
 `validation_report.json` 为独立前次执行记录（Linux / CPython 3.12.14，24 passed）；本次 GitHub 上传不等于在 Windows / AutoDL 重测。完整生成样例由上述命令生成，可按 `event_id` 对正确/滞后输入分组划分，避免数据泄漏。对故障物理模型及接口范围的详细说明见附带的项目交付说明。
