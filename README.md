@@ -41,7 +41,7 @@ print(g["candidate_edge_index"].shape) # (2, 37)
 
 ### IEEE 论文绘图规范
 
-统一绘图工具位于项目根目录的 \`ieee_plot_standard.py\`，采用单栏/双栏尺寸、Times New Roman/STIX 字体、色盲友好配色，并导出矢量 PDF 与 300 dpi PNG。IEEE 风格拓扑对照示例读取数据生成器输出的真实线路和开关状态：
+统一绘图工具位于项目根目录的 \`ieee_plot_standard.py\`，基于 Matplotlib + SciencePlots 的 science、ieee、no-latex 风格，采用 Times New Roman/STIX 字体和色盲友好配色，不需要额外安装 LaTeX。导出时禁用 bbox_inches='tight' 自动裁边，以保留画布尺寸：单栏 PDF 宽度 252 pt、300 dpi PNG 宽度 1050 px；双栏 PDF 宽度 515.52 pt、300 dpi PNG 宽度 2148 px。IEEE 风格拓扑对照示例读取数据生成器输出的真实线路和开关状态：
 
 \`\`\`powershell
 python examples/plot_ieee_topology.py --data outputs/demo
